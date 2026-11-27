@@ -1,0 +1,9 @@
+.git/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+bin/
+obj/
+*.gha.bak
+*.dll.bak

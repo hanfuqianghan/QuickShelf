@@ -1,0 +1,84 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Rhino 7 runs Grasshopper on .NET Framework 4.8, Rhino 8 on .NET 7 and
+         Rhino 9 on .NET 8. All three are built from the same sources; only the
+         referenced Rhino assemblies, the JSON backend and the embedded
+         Harmony runtime differ. -->
+    <TargetFrameworks>net48;net7.0-windows;net8.0-windows</TargetFrameworks>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>QuickShelf</AssemblyName>
+    <RootNamespace>QuickShelf</RootNamespace>
+    <Version>1.8.2</Version>
+    <AssemblyVersion>1.8.2.0</AssemblyVersion>
+    <FileVersion>1.8.2.0</FileVersion>
+    <Company>QuickShelf</Company>
+    <Product>QuickShelf for Grasshopper</Product>
+    <Description>Favourites, batch capture, portable configuration and quick wiring for Grasshopper on Rhino 7, 8 and 9.</Description>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>none</DebugType>
+    <NoWarn>MSB3277;CS0618;CS1591</NoWarn>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net7.0-windows'">
+    <RhinoDir>C:\Program Files\Rhino 8</RhinoDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
+    <RhinoDir>C:\Program Files\Rhino 9</RhinoDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net48'">
+    <RhinoDir>C:\Program Files\Rhino 7</RhinoDir>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="RhinoCommon">
+      <HintPath>$(RhinoDir)\System\RhinoCommon.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Rhino.UI">
+      <HintPath>$(RhinoDir)\System\Rhino.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Grasshopper">
+      <HintPath>$(RhinoDir)\Plug-ins\Grasshopper\Grasshopper.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GH_IO">
+      <HintPath>$(RhinoDir)\Plug-ins\Grasshopper\GH_IO.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Rhino 7 ships Newtonsoft.Json (as Newtonsoft.Json.Rhino.dll) and has no
+       System.Text.Json; JsonCodec picks one per target. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies"
+                      Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(RhinoDir)\System\Newtonsoft.Json.Rhino.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Both Harmony builds travel with both targets: the runtime picks the
+       right one, so a net7.0 assembly still works if it is loaded by a
+       .NET 8 host (and vice versa). -->
+  <ItemGroup>
+    <EmbeddedResource Include="Vendor\0Harmony.net7.0.dll">
+      <LogicalName>QuickShelf.runtimes.net7.0.0Harmony.dll</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vendor\0Harmony.net48.dll">
+      <LogicalName>QuickShelf.runtimes.net48.0Harmony.dll</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Vendor\0Harmony.dll">
+      <LogicalName>QuickShelf.runtimes.net8.0.0Harmony.dll</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>
+

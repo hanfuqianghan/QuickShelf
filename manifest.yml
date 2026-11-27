@@ -1,0 +1,98 @@
+﻿name: quickshelf
+version: 1.8.2
+authors:
+  - QuickShelf
+description: >
+  Favourites, recipes and fast wiring for Grasshopper. Drop a wire on empty
+  canvas to open a searchable component palette; save components and groups as
+  recipes; toggle native component names from a toolbar icon; switch the "releasing a
+  wire opens the palette" behaviour from its own toolbar icon (left click toggles,
+  right click opens settings); show favourite names at any icon size; replace favourite icons with a
+  left/right pair; set preferred input/output ports; reorder and resize palette
+  icons; edit the library in a three-column editor; customise every shortcut, including single letters and digits.
+  Align and distribute selected objects, insert relays or parameters in bulk,
+  bypass parameters, quick-find existing objects, select similar or connected
+  objects, group and enable/disable selections. Works on Rhino 7, Rhino 8 and Rhino 9
+  from the same source tree: the Rhino 7 build targets .NET Framework 4.8 and also
+  loads on Rhino 8 and Rhino 9, the Rhino 8 build targets .NET 7, and the
+  Rhino 9 build targets .NET 8.
+  An embedded Rhino command strip lives inside the viewport pane: it mirrors the
+  real Rhino history and prompt, runs any command, offers the active prompt options
+  as clickable chips, repeats the last command on a bare Enter, completes names with
+  Tab and moves above or below the viewport from a matching toolbar icon.
+  Snap dragged objects to edges and centres, auto-arrange by wire topology,
+  cycle component icon/name/application display, pick Rhino objects with Alt+W,
+  open a side-by-side live Rhino viewport left of the canvas from a toolbar
+  icon, render
+  adaptive/orthogonal segmented wires by taking over the wire paint path and borrowing Grasshopper's own pens, so anti-aliasing and
+  selection colours match the native canvas exactly and dense documents stay
+  smooth when zooming; show native component names from a canvas toolbar toggle, and
+  configure every snap type with colours, widths and dashed guides. Switch
+  connected wires between thick, thin and wireless with Alt+1/2/3 or cycle with
+  Alt+4. Styles apply to the selected batteries, are written onto the ports
+  themselves and therefore travel with the saved .gh file. The canvas toolbar
+  now carries a wire-style cycle icon and a
+  segmented-wire toggle; wireless mode shows a port dot and reveals a thin hint
+  line only for the selected object.
+  A single modeless eight-page control panel replaces the old settings,
+  wire, label and snap dialogs. Every page applies changes live while the
+  canvas stays usable, shortcut conflicts block closing, and toolbar
+  right-clicks jump straight to the matching page.
+  Remove duplicate favourite batteries across the entire library with a
+  one-click command that merges custom icons, notes and preferred ports;
+  place quick-inserted batteries at the mouse position, and reuse wire
+  geometry and pen caches for smoother zooming with dense wiring.
+  Toggle snapping from a dedicated Grasshopper toolbar icon with
+  left-click on/off and right-click settings; dragging uses a cached spatial
+  index and throttled snap pass for smoother movement on dense canvases.
+  Open the favourites palette directly at the last canvas mouse position with
+  Ctrl+Shift+P, double Shift, the Grasshopper toolbar or the menu, then insert
+  a chosen battery at that captured canvas point.
+  Right-click the palette background to batch-capture selected batteries as
+  independent favourites. Browse the Grasshopper component library with real
+  icons and multi-select, wrap and scroll the library grid at a configurable
+  16-160 px icon size, search sections with a custom prefix, and export/import
+  Save a whole selection as one group favourite, drag library tiles straight onto
+  the canvas, tune palette horizontal/vertical spacing with 0-24 px sliders and
+  reorder sections by dragging their headers; the editor now saves in place
+  without closing and never prompts on close. Palette spacing sliders accept
+  negative values, and any section can be hidden from the palette by default
+  and revealed for the session with Alt+H.
+  a complete .qsconfig archive containing the library, settings, shortcuts
+  and appearance preferences with automatic backup.
+url: ""
+icon_url: ""
+keywords:
+  - grasshopper
+  - wire
+  - wire-style
+  - connection
+  - favourites
+  - recipe
+  - component-names
+  - connect-selection
+  - align
+  - snap
+  - arrange
+  - icon-display
+  - rhino-objects
+  - relay
+  - quickfind
+  - selection
+  - rhino7
+  - rhino8
+  - rhino9
+  - batch-capture
+  - configuration
+  - library
+  - shortcut
+  - control-panel
+  - settings
+  - deduplication
+  - section-search
+  - group-favourite
+  - palette-spacing
+  - hidden-sections
+  - hover-zoom
+  - port-pick
+  - space-search
